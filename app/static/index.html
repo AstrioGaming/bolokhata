@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoloKhata — Voice-First Kirana Ledger for India</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🎙️</div>
+      <div>
+        <h1>BoloKhata <span class="hindi-sub">बोलोखाता</span></h1>
+        <p class="tagline">Voice-First Kirana Ledger &amp; Quick Biller</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span id="nlpBadge" class="status-pill">Checking engine...</span>
+      <label class="toggle-wrap" title="Voice recognition and reply language">
+        <span>Language:</span>
+        <select id="langSelect">
+          <option value="hi-IN" selected>Hinglish / हिंदी (hi-IN)</option>
+          <option value="en-IN">English (en-IN)</option>
+        </select>
+      </label>
+      <button id="ttsToggle" class="btn-secondary" type="button" title="Toggle voice readback">
+        🔊 Voice Reply: ON
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Voice-First Hero Console -->
+    <section class="voice-hero card">
+      <div class="mic-stage">
+        <button id="micBtn" class="mic-btn" type="button" aria-label="Tap to speak">
+          <span class="mic-ring"></span>
+          <span class="mic-icon">🎤</span>
+          <span id="micLabel" class="mic-label">Tap &amp; Speak</span>
+        </button>
+        <p id="micHint" class="mic-hint">
+          Say in Hindi, Hinglish, or English — e.g. <em>"Ramesh ko 250 rupaye udhar likho"</em>
+        </p>
+      </div>
+
+      <div class="transcript-box">
+        <div class="transcript-row">
+          <span class="label">You said:</span>
+          <span id="transcriptText" class="transcript-value muted">Waiting for voice input...</span>
+        </div>
+        <div class="transcript-row">
+          <span class="label">BoloKhata:</span>
+          <span id="replyText" class="reply-value">Tap the mic or click a sample voice command below.</span>
+        </div>
+        <div id="parsedMeta" class="parsed-meta hidden"></div>
+      </div>
+
+      <div class="manual-voice-bar">
+        <input
+          id="commandInput"
+          type="text"
+          placeholder="Or type a spoken phrase (e.g. Suresh ne 100 rupaye diye)..."
+          autocomplete="off"
+        />
+        <button id="sendCommandBtn" class="btn-primary" type="button">Run Command</button>
+      </div>
+
+      <div class="sample-chips">
+        <span class="chips-label">Try sample voice commands:</span>
+        <button class="chip" data-cmd="Ramesh ko 250 rupaye udhar likho" type="button">
+          "Ramesh ko 250 rupaye udhar likho"
+        </button>
+        <button class="chip" data-cmd="Ramesh ne 100 rupaye diye" type="button">
+          "Ramesh ne 100 rupaye diye"
+        </button>
+        <button class="chip" data-cmd="2 kilo chawal 120 rupaye UPI sale" type="button">
+          "2 kilo chawal 120 rupaye UPI sale"
+        </button>
+        <button class="chip" data-cmd="Suresh ka hisab batao" type="button">
+          "Suresh ka hisab batao"
+        </button>
+        <button class="chip" data-cmd="Aaj ki kamai kitni hui?" type="button">
+          "Aaj ki kamai kitni hui?"
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Metrics -->
+    <section class="summary-grid">
+      <div class="metric-card card">
+        <span class="metric-label">Pending Udhar (To Collect)</span>
+        <span id="metricUdhar" class="metric-value text-amber">₹0</span>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Cash + UPI Sales</span>
+        <span id="metricSales" class="metric-value text-green">₹0</span>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Total Jama (Collected)</span>
+        <span id="metricJama" class="metric-value text-blue">₹0</span>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Transactions Logged</span>
+        <span id="metricCount" class="metric-value">0</span>
+      </div>
+    </section>
+
+    <!-- Main Ledger Columns -->
+    <section class="ledger-grid">
+      <div class="card panel">
+        <div class="panel-header">
+          <h2>Customer Khata (Udhar)</h2>
+          <span class="panel-sub">Updated live by voice</span>
+        </div>
+        <div id="customerList" class="customer-list"></div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-header">
+          <h2>Recent Voice &amp; Sales Feed</h2>
+          <span class="panel-sub">Tap Undo to remove mistakes</span>
+        </div>
+        <div id="txList" class="tx-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WhatsApp / UPI Reminder Modal -->
+  <div id="reminderModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>WhatsApp &amp; UPI Payment Reminder</h3>
+        <button id="closeModalBtn" class="btn-icon" type="button" aria-label="Close">✕</button>
+      </div>
+      <p id="modalCustomerInfo" class="modal-sub"></p>
+      <textarea id="whatsappPreview" rows="5" readonly></textarea>
+      <div class="modal-actions">
+        <button id="copyReminderBtn" class="btn-secondary" type="button">Copy Message</button>
+        <a id="openWhatsappLink" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          Open WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

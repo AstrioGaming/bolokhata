@@ -1,0 +1,17 @@
+services:
+  bolokhata:
+    build: .
+    container_name: bolokhata-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - BOLOKHATA_DB_PATH=/app/data/bolokhata.db
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - bolokhata_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bolokhata_data:
